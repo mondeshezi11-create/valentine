@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            background: url("her.jpg") no-repeat center center/cover;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .no {
+            background-color: gray;
+            color: white;
+            position: relative;
+        }
+
+        /* confetti pieces */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: gold;
+            top: 0;
+            left: 50%;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <h1>Hey Beautiful ❤️</h1>
+    <p>You make my world brighter every single day.</p>
+    <h2>Will you be my Valentine?</h2>
+
+    <button class="yes" onclick="sayYes()" id="yesButton">Yes 💖</button>
+    <button class="no" onmouseover="moveButton()">No 😅</button>
+</div>
+
+<audio autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const yesButton = document.getElementById('yesButton');
+    let size = 1;
+
+    // Make Yes button grow every second
+    setInterval(() => {
+        size += 0.05; // growth rate
+        yesButton.style.transform = `scale(${size})`;
+    }, 1000);
+
+    function moveButton() {
+        const button = document.querySelector('.no');
+        const x = Math.random() * 300;
+        const y = Math.random() * 300;
+        button.style.position = "absolute";
+        button.style.left = x + "px";
+        button.style.top = y + "px";
+    }
+
+    function sayYes() {
+        // Clear overlay
+        document.body.innerHTML = "<h1 style='color:white;text-align:center;margin-top:10%;'>Yayyy! 💕 I can't wait to spoil you!</h1>";
+        
+        // Create confetti
+        for (let i = 0; i < 100; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+            confetti.style.width = Math.random()*10+5+'px';
+            confetti.style.height = confetti.style.width;
+            document.body.appendChild(confetti);
+        }
+    }
+</script>
+
+</body>
+</html>
